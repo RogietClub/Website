@@ -58,17 +58,7 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
     img.src = thumb(p.id, 600);
     img.addEventListener('error', function () { fallback(img, p.id); });
 
-    const cap = document.createElement('span');
-    cap.className = 'cap';
-    cap.textContent = when || p.title;
-    if (when) {
-      const s = document.createElement('small');
-      s.textContent = p.title;
-      cap.appendChild(s);
-    }
-
     b.appendChild(img);
-    b.appendChild(cap);
     b.addEventListener('click', function () { open(p, label, img); });
     return b;
   }
