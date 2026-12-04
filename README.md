@@ -25,7 +25,7 @@ Everything belongs to the club accounts: GitHub (code and hosting), the club Gma
 All of this is done signed in to the **club Gmail** account (stnpc1@gmail.com).
 
 **The folder**
-1. In Google Drive, create a folder called `Website posters`.
+1. In Google Drive, create a folder for the posters (the club uses one called `Website`).
 2. Share it: under *General access* choose **Anyone with the link – Viewer** (the website needs this to show the images).
 3. Share it with **Natalie's own Google account** as **Editor**. Don't give her the club Gmail login.
 4. Open the folder and copy its ID: the long string after `/folders/` in the address bar.
@@ -67,7 +67,7 @@ Open `index.html` in GitHub, click the pencil, edit the words, commit. The live 
 ## For Natalie: adding a poster
 
 1. Make your poster as usual.
-2. Save it to the **Website posters** folder in Google Drive (Drive app → **+** → Upload).
+2. Save it to the **Website** folder in Google Drive (Drive app → **+** → Upload).
 3. **Start the file name with the event date**, then the name:
 
    `2026-12-19 Christmas Party.jpg`

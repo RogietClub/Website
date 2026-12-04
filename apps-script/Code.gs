@@ -15,7 +15,7 @@
  * Setup: see README.md, section "2. Poster feed".
  */
 
-const FOLDER_ID = 'PASTE_FOLDER_ID_HERE'; // the long ID at the end of the folder's Drive link
+const FOLDER_ID = '1ee3q4RtRmJqZjcdwy5zPYc45RYQ-0nix'; // the long ID at the end of the folder's Drive link
 const TZ = 'Europe/London';
 const UNDATED_DAYS = 30;
 const MAX_POSTERS = 24;
