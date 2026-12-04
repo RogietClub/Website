@@ -1,6 +1,6 @@
 /* Rogiet Club – "What's on" poster row.
  * Paste the Apps Script web app URL below (README.md, section 2). */
-const FEED_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuNXwnZZ83ihnAhAKWB3G4jcBaxrwgjJMe3Hh765PxBTKfvONg/exec';
 
 (function () {
   const FACEBOOK = 'https://www.facebook.com/rogietclub/';
