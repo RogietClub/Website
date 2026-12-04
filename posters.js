@@ -13,7 +13,6 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
   const toggle = document.getElementById('rail-toggle');
   const box = document.getElementById('lightbox');
   const boxImg = document.getElementById('lightbox-img');
-  const boxCap = document.getElementById('lightbox-cap');
 
   function thumb(id, width) {
     return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + width;
@@ -67,7 +66,6 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
     boxImg.alt = label;
     boxImg.src = small.dataset.fallback ? small.src : thumb(p.id, 1600);
     boxImg.onerror = function () { boxImg.onerror = null; boxImg.src = small.src; };
-    boxCap.textContent = label;
     if (typeof box.showModal === 'function') box.showModal();
     else window.open(small.src, '_blank');
   }
