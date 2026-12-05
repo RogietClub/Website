@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rogiet Club – your local members' club in Rogiet</title>
-<meta name="description" content="Rogiet Club, formerly the Severn Tunnel Non-Political Club. Bar, lounge, free pool and snooker every Thursday, live nights and events. Members pay £20 a year for discounted members' prices, free event entry and free venue hire. Open Thursday to Sunday.">
+<meta name="description" content="Rogiet Club, formerly the Severn Tunnel Non-Political Club. Bar, lounge, live sport, free pool and snooker every Thursday, and regular events. Members pay £20 a year for discounted members' prices, free event entry and free venue hire. Open Thursday to Sunday.">
 <meta property="og:title" content="Rogiet Club">
 <meta property="og:description" content="Your local in Rogiet. Run by members, open to the village. See what's on.">
 <meta property="og:image" content="assets/share-v2.jpg">
@@ -129,11 +129,12 @@ dialog.lightbox button{font:inherit;font-weight:600;background:var(--gold);color
 .club .intro>div{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
 .club h2{font-size:44px;line-height:1.08}
 .club .intro>p{flex:999 1 420px;min-width:0;margin:0;font-size:18px;line-height:1.7;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+@media (max-width:360px){.cards{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .card h3{font-size:22px}
 .card p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
-.badge{align-self:flex-start;background:var(--navy);color:var(--cream);font-size:13px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.badge{align-self:flex-start;background:var(--navy);color:var(--cream);font-size:13px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:3px}
 
 /* Find us */
 .find-us{padding:96px 0}
@@ -197,7 +198,7 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
     <div class="hero-text">
       <p class="eyebrow">Formerly the Severn Tunnel Non-Political Club</p>
       <h1>Your local in Rogiet.<br>Run by members, open to the village.</h1>
-      <p class="lead">Good beer at club prices, live nights most weekends and a proper community feel. Pop in for a pint, a game of pool or the next big night.</p>
+      <p class="lead">Good beer at club prices, regular events, live sport on the big screen and a proper community feel. Pop in for a pint, a game of pool or to catch the match.</p>
       <div class="ctas">
         <a class="btn btn-gold" href="#whats-on">See what's on</a>
         <a class="btn btn-line" href="#membership">Become a member</a>
@@ -271,9 +272,14 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
         <span class="badge">Free every Thursday</span>
       </div>
       <div class="card">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>Live sport</h3>
+        <p>Catch the big matches on the screen with a pint in hand and good company around you.</p>
+      </div>
+      <div class="card">
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <h3>Big nights</h3>
-        <p>Live music, quizzes and parties throughout the month.</p>
+        <p>Live music, quizzes and parties on a regular basis. Keep an eye on What's on.</p>
         <span class="badge">Free entry for members</span>
       </div>
       <div class="card">
