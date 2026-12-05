@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rogiet Club – your local members' club in Rogiet</title>
-<meta name="description" content="Rogiet Club, formerly the Severn Tunnel Non-Political Club. Bar, lounge, free pool and snooker every Thursday, live nights and events. Open Thursday to Sunday.">
+<meta name="description" content="Rogiet Club, formerly the Severn Tunnel Non-Political Club. Bar, lounge, free pool and snooker every Thursday, live nights and events. Members pay £20 a year for 50p off drinks, free event entry and free venue hire. Open Thursday to Sunday.">
 <meta property="og:title" content="Rogiet Club">
 <meta property="og:description" content="Your local in Rogiet. Run by members, open to the village. See what's on.">
 <meta property="og:image" content="assets/share-v2.jpg">
@@ -73,6 +73,9 @@ section{scroll-margin-top:16px}
 .hero h1{font-size:clamp(40px,6vw,76px);line-height:1.04}
 .hero p.lead{margin:0;max-width:560px;font-size:19px;line-height:1.6;color:#D9DEE8}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.hero p.perks{margin:4px 0 0;max-width:560px;font-size:15px;line-height:1.6;color:#D9DEE8}
+.hero p.perks strong{color:var(--gold);font-weight:600}
+.hero p.perks a{color:var(--gold)}
 .hero-crest{flex:1 1 300px;min-width:0;display:flex;justify-content:center}
 .hero-crest img{width:100%;max-width:380px;height:auto;border-radius:50%;box-shadow:0 0 0 10px rgba(201,168,106,.18)}
 
@@ -117,7 +120,7 @@ dialog.lightbox button{font:inherit;font-weight:600;background:var(--gold);color
 .club .intro>div{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
 .club h2{font-size:44px;line-height:1.08}
 .club .intro>p{flex:999 1 420px;min-width:0;margin:0;font-size:18px;line-height:1.7;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .card h3{font-size:22px}
 .card p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
@@ -144,6 +147,10 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
 .price{flex:1 1 320px;background:var(--paper);color:var(--navy);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:16px}
 .price .big{font-family:'Josefin Sans',sans-serif;font-size:64px;font-weight:700;line-height:1}
 .price .sub{font-size:16px;color:var(--muted)}
+.price .value{font-size:15px;font-weight:600;color:var(--gold-text)}
+.perk-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px}
+.perk-list li{display:flex;gap:12px;align-items:flex-start}
+.perk-list svg{flex:none;margin-top:3px}
 .price a{margin-top:8px;background:var(--navy);color:var(--paper);text-decoration:none;text-align:center;font-weight:600;font-size:16px;padding:15px 24px;border-radius:4px}
 .price a:hover{background:#2a3a60;color:var(--paper)}
 
@@ -186,6 +193,7 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
         <a class="btn btn-gold" href="#whats-on">See what's on</a>
         <a class="btn btn-line" href="#membership">Become a member</a>
       </div>
+      <p class="perks">Members get <strong>50p off every alcoholic drink</strong>, <strong>free entry</strong> to club and live music events, and <strong>free venue hire</strong> for parties. <a href="#membership">Join for £20 a year</a>.</p>
     </div>
     <div class="hero-crest">
       <img src="assets/crest-v2.webp" alt="Rogiet Club crest" width="380" height="380">
@@ -209,7 +217,7 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
       <p class="eyebrow">Coming up</p>
       <h2 id="whats-on-title">What's on</h2>
     </div>
-    <p>Tap a poster to see it full size. Follow us on <a href="https://www.facebook.com/rogietclub/">Facebook</a> for the latest.</p>
+    <p>Tap a poster to see it full size. Members get free entry to club and live music events. Follow us on <a href="https://www.facebook.com/rogietclub/">Facebook</a> for the latest.</p>
   </div>
   <div class="rail" id="rail">
     <div class="track static" id="track">
@@ -235,6 +243,7 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11l-1 18H7z"/><path d="M6.5 8h10"/></svg>
         <h3>The bar</h3>
         <p>Well-kept beer, lager and spirits at members' club prices.</p>
+        <span class="badge">Members: 50p off every alcoholic drink</span>
       </div>
       <div class="card">
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10H3z"/><path d="M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
@@ -251,6 +260,13 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <h3>Big nights</h3>
         <p>Live music, quizzes and parties throughout the month.</p>
+        <span class="badge">Free entry for members</span>
+      </div>
+      <div class="card">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A6A33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <h3>Book the club</h3>
+        <p>Birthdays, christenings, family get-togethers and celebrations. Most local venues charge a hire fee. We don't for members.</p>
+        <span class="badge">Free venue hire for members</span>
       </div>
     </div>
   </div>
@@ -285,12 +301,18 @@ address{font-style:normal;font-size:18px;line-height:1.7;color:var(--ink)}
   <div class="wrap">
     <div class="text">
       <p class="eyebrow">Membership</p>
-      <h2 id="member-title">Join the club for £15 a year</h2>
+      <h2 id="member-title">Join the club for £20 a year</h2>
+      <ul class="perk-list">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>50p off</strong> every alcoholic drink</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Free entry</strong> to club and live music events</span></li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Free venue hire</strong> for your own parties and events. Most local venues charge.</span></li>
+      </ul>
       <p>Members keep the club going and get a say in how it's run. Memberships renew every March.<br>Non-members are always welcome though.</p>
     </div>
     <div class="price">
-      <span class="big">£15</span>
+      <span class="big">£20</span>
       <span class="sub">per member, per year · renews in March</span>
+      <span class="value">Pays for itself after 40 drinks</span>
       <a href="#find-us">Ask at the bar to join</a>
     </div>
   </div>
