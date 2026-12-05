@@ -6,6 +6,8 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
   const FACEBOOK = 'https://www.facebook.com/rogietclub/';
   const MIN_TO_SCROLL = 4;          // fewer posters than this: show them still, centred
   const SECONDS_PER_POSTER = 7;     // scroll speed
+  const MOBILE_ADVANCE_MS = 5000;   // phones: show each poster this long
+  const mobile = window.matchMedia('(max-width: 640px)');
 
   const rail = document.getElementById('rail');
   const track = document.getElementById('track');
@@ -13,6 +15,10 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
   const toggle = document.getElementById('rail-toggle');
   const box = document.getElementById('lightbox');
   const boxImg = document.getElementById('lightbox-img');
+  const nav = document.getElementById('carousel-nav');
+  const count = document.getElementById('car-count');
+  let current = [];       // posters being shown
+  let timer = null;       // phone auto-advance
 
   function thumb(id, width) {
     return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + width;
@@ -73,11 +79,32 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
   document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 
-  toggle.addEventListener('click', function () {
-    const paused = rail.classList.toggle('paused');
+  function setPaused(paused) {
+    rail.classList.toggle('paused', paused);
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
-  });
+  }
+  toggle.addEventListener('click', function () { setPaused(!rail.classList.contains('paused')); });
+
+  // ----- Phones: one poster at a time -----
+  function slideIndex() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
+  function goTo(i) {
+    const n = current.length;
+    i = (i + n) % n;
+    track.scrollTo({ left: i * track.clientWidth });
+  }
+  function updateCount() { count.textContent = (slideIndex() + 1) + ' / ' + current.length; }
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(function () {
+      if (!rail.classList.contains('paused') && !box.open && !document.hidden) goTo(slideIndex() + 1);
+    }, MOBILE_ADVANCE_MS);
+  }
+  document.getElementById('car-prev').addEventListener('click', function () { setPaused(true); goTo(slideIndex() - 1); });
+  document.getElementById('car-next').addEventListener('click', function () { setPaused(true); goTo(slideIndex() + 1); });
+  track.addEventListener('scroll', function () { if (track.classList.contains('carousel')) updateCount(); }, { passive: true });
+  track.addEventListener('touchstart', function () { if (track.classList.contains('carousel')) setPaused(true); }, { passive: true });
 
   function empty(message) {
     track.className = 'track static';
@@ -87,18 +114,31 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
     p.innerHTML = message + ' See the latest on our <a href="' + FACEBOOK + '">Facebook page</a>.';
     track.appendChild(p);
     controls.hidden = true;
+    nav.hidden = true;
+    stopAuto();
   }
 
   function render(posters) {
     const today = todayUK();
     posters = posters.filter(function (p) { return !p.date || p.date >= today; });
+    current = posters;
+    stopAuto();
+    nav.hidden = true;
+    track.style.removeProperty('--dur');
     if (!posters.length) return empty('No events posted just now.');
 
     track.innerHTML = '';
     posters.forEach(function (p) { track.appendChild(card(p, false)); });
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (posters.length >= MIN_TO_SCROLL && !reduce) {
+    if (mobile.matches) {
+      track.className = 'track carousel';
+      track.scrollLeft = 0;
+      const many = posters.length > 1;
+      nav.hidden = !many;
+      controls.hidden = !many || reduce;
+      if (many) { updateCount(); if (!reduce) startAuto(); }
+    } else if (posters.length >= MIN_TO_SCROLL && !reduce) {
       // Second copy makes the loop seamless; hidden from screen readers and keyboard.
       posters.forEach(function (p) { track.appendChild(card(p, true)); });
       track.className = 'track moving';
@@ -117,6 +157,12 @@ const FEED_URL = 'https://script.google.com/macros/s/AKfycbx_WGTbvyJtj7FAXjvZfuN
 
   fetch(FEED_URL)
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { render((d && d.posters) || []); })
+    .then(function (d) {
+      const posters = (d && d.posters) || [];
+      render(posters);
+      const rerender = function () { render(posters); };
+      if (mobile.addEventListener) mobile.addEventListener('change', rerender);
+      else if (mobile.addListener) mobile.addListener(rerender);
+    })
     .catch(function () { empty('We couldn’t load the event posters.'); });
 })();
